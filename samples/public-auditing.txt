@@ -1,0 +1,4 @@
+Public auditing allows a third party, the public verifier, to check stored data on behalf of its
+owners. The verifier should not need the data itself or any secret key: it uses public values such
+as the owner's public key and signatures. This keeps the owner's data private while still giving an
+independent answer to the question "is my data still intact?".

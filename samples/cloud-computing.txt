@@ -1,0 +1,4 @@
+Cloud computing lets an organisation rent storage and computing power over the internet instead of
+running its own servers. Data is kept by a third-party provider, which is convenient but means the
+owner no longer has physical control over it. That is why integrity checking matters: the owner
+needs a way to confirm that the provider still holds the data exactly as it was uploaded.

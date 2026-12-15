@@ -1,0 +1,5 @@
+Project meeting notes
+- Finish the upload and integrity-check screens.
+- Prepare demo data for the cloud server, verifier and group manager roles.
+- Show an attack on a stored file and how the verifier detects it.
+- Measure upload time delay and throughput for the results chapter.

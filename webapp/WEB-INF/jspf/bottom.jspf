@@ -1,0 +1,80 @@
+<%-- Page footer and the role-specific side menu. Uses variables from top.jspf. --%>
+</main>
+<aside class="sidebar">
+<%
+    String[][] menu;
+    String menuTitle;
+    boolean inRole = sessionRole != null && sessionRole.equals(area);
+    if (inRole && area.equals("user")) {
+        menuTitle = "Group User";
+        menu = new String[][] {
+            {"/user/home.jsp", "Dashboard"},
+            {"/user/upload.jsp", "Upload File"},
+            {"/user/files.jsp", "My Files"},
+            {"/user/verify.jsp", "Verify My File (Integrity Check)"},
+            {"/user/search.jsp", "Search Group Files"},
+            {"/user/download.jsp", "Download File"},
+        };
+    } else if (inRole && area.equals("manager")) {
+        menuTitle = "Group Manager";
+        menu = new String[][] {
+            {"/manager/home.jsp", "Dashboard"},
+            {"/manager/users.jsp", "Users &amp; Approval"},
+            {"/manager/files.jsp", "All Group Files"},
+        };
+    } else if (inRole && area.equals("verifier")) {
+        menuTitle = "Public Verifier";
+        menu = new String[][] {
+            {"/verifier/home.jsp", "Dashboard"},
+            {"/verifier/verify.jsp", "Audit Cloud Files"},
+            {"/verifier/logs.jsp", "Audit Log"},
+        };
+    } else if (inRole && area.equals("server")) {
+        menuTitle = "Cloud Server";
+        menu = new String[][] {
+            {"/server/home.jsp", "Dashboard"},
+            {"/server/files.jsp", "All Users' Files"},
+            {"/server/transactions.jsp", "All Transactions"},
+            {"/server/attackers.jsp", "All Attackers"},
+            {"/server/charts.jsp?type=downloads", "Download Rank"},
+            {"/server/charts.jsp?type=attacks", "Attack Rank"},
+            {"/server/charts.jsp?type=time", "Upload Time Delay"},
+            {"/server/charts.jsp?type=throughput", "Upload Throughput"},
+        };
+    } else {
+        menuTitle = "Main";
+        menu = new String[][] {
+            {"/", "Home"},
+            {"/login.jsp?role=server", "Cloud Server Login"},
+            {"/login.jsp?role=verifier", "Public Verifier Login"},
+            {"/login.jsp?role=user", "Group User Login"},
+            {"/register.jsp", "Group User Registration"},
+            {"/login.jsp?role=manager", "Group Manager Login"},
+            {"/attacker/attack.jsp", "Attack a File (demo)"},
+        };
+    }
+    String here = servletPath + (request.getQueryString() != null ? "?" + request.getQueryString() : "");
+%>
+  <div class="gadget">
+    <h2><%= menuTitle %> Menu</h2>
+    <ul class="sb-menu">
+      <% for (String[] m : menu) { %>
+        <li><a href="<%= ctx + m[0] %>"<%= here.equals(m[0]) || (m[0].equals("/") && servletPath.equals("/index.jsp")) ? " class=\"active\"" : "" %>><%= m[1] %></a></li>
+      <% } %>
+      <% if (inRole) { %><li><a href="<%= ctx %>/logout.jsp">Log Out</a></li><% } %>
+    </ul>
+  </div>
+  <div class="gadget concepts">
+    <h2>Concepts</h2>
+    <p>Remote data possession checking &middot; Cloud storage &middot; Certificate-less signature &middot; Group shared data</p>
+  </div>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    B.Tech CSE Mini Project (2022&ndash;23), QIS College of Engineering &amp; Technology &middot; modernized 2026
+  </div>
+</footer>
+<script src="<%= ctx %>/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<%-- Table of cloud files. The including page defines: List<Map<String, Object>> files --%>
+<% if (files.isEmpty()) { %>
+  <p class="card">No files have been uploaded yet.</p>
+<% } else { %>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Owner</th><th>File name</th><th>Group</th><th>Hash code</th><th>Status</th><th>Downloads</th><th>Uploaded</th></tr></thead>
+  <tbody>
+  <% for (Map<String, Object> f : files) { %>
+    <tr>
+      <td><%= Html.h(f.get("owner")) %></td>
+      <td><%= Html.h(f.get("file_name")) %></td>
+      <td><%= Html.h(f.get("group_name")) %></td>
+      <td class="mono" title="<%= Html.h(f.get("content_hash")) %>"><%= Html.shortH(f.get("content_hash"), 16) %></td>
+      <td><span class="badge <%= "Verified".equals(f.get("status")) ? "ok" : "wait" %>"><%= Html.h(f.get("status")) %></span></td>
+      <td><%= f.get("download_count") %></td>
+      <td><%= Html.h(f.get("dt")) %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<% } %>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CPIC">
+  <path d="M50 44H16a12 12 0 0 1-1.6-23.9A16 16 0 0 1 45.2 16 14 14 0 0 1 50 44z" fill="#ffffff"/>
+  <path d="M32 22l11 4v8c0 7-4.6 12-11 14-6.4-2-11-7-11-14v-8z" fill="#2456b3"/>
+  <path d="M27 34.5l3.5 3.5 7-7.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

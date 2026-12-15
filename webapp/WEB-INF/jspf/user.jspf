@@ -1,0 +1,14 @@
+<%-- Loads the logged-in group user. If the manager has revoked them, ends the session. --%><%
+    Map<String, Object> me = Db.one(
+        "SELECT u.id, u.username, u.status, u.public_key, u.private_key, u.group_id, g.name AS group_name, g.group_key "
+      + "FROM users u JOIN user_groups g ON g.id = u.group_id WHERE u.username = ?",
+        session.getAttribute("username"));
+    if (me == null || !"Authorized".equals(me.get("status"))) {
+        session.invalidate();
+        response.sendRedirect(request.getContextPath() + "/login.jsp?role=user");
+        return;
+    }
+    String myName = (String) me.get("username");
+    int myGroup = ((Number) me.get("group_id")).intValue();
+    String groupKey = (String) me.get("group_key");
+%>

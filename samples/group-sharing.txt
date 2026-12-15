@@ -1,0 +1,4 @@
+In group data sharing, several members of a team upload files to the same cloud space and read each
+other's files. A group manager decides who belongs to the group. When a member leaves, their access
+should be revoked so they can no longer read new data, while the files already shared stay usable
+for everyone else.

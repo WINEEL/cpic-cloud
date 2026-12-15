@@ -1,0 +1,5 @@
+In a traditional PKI every public key needs a certificate from a certificate authority, which is
+costly to manage. Identity-based cryptography removes certificates but the key generation centre
+knows every private key (key escrow). Certificate-less signatures sit in between: the key generation
+centre provides only a partial private key and the user adds a secret of their own, so no single
+party knows the full signing key.
